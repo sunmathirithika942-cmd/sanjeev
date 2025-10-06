@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple HTML Page</title>
+
+  <!-- Basic styles (mobile-first) -->
+  <style>
+    :root{
+      --max-width: 900px;
+      --accent: #0b74de;
+      --muted: #666;
+      --radius: 10px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing: border-box}
+    body{
+      margin:0;
+      padding:1.25rem;
+      display:flex;
+      justify-content:center;
+      background:#f7f9fc;
+      color:#111;
+      line-height:1.5;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background:white;
+      border-radius:var(--radius);
+      box-shadow:0 6px 18px rgba(15,30,60,0.08);
+      overflow:hidden;
+    }
+
+    header{
+      padding:1rem 1.25rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      border-bottom:1px solid #eee;
+    }
+
+    .brand{
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+      font-weight:700;
+    }
+    .logo{
+      width:44px;
+      height:44px;
+      display:inline-grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--accent),#4db6ff);
+      color:white;
+      border-radius:8px;
+      font-weight:800;
+      font-size:1.05rem;
+    }
+
+    nav a{
+      margin-left:.75rem;
+      text-decoration:none;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    nav a:hover{color:var(--accent)}
+
+    main{padding:1.5rem}
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:1rem;
+      align-items:center;
+    }
+    .hero h1{
+      margin:0 0 .25rem 0;
+      font-size:1.6rem;
+    }
+    .hero p{margin:0 0 .8rem 0; color:var(--muted)}
+
+    .btn{
+      display:inline-block;
+      padding:.6rem .9rem;
+      background:var(--accent);
+      color:white;
+      text-decoration:none;
+      border-radius:8px;
+      font-weight:600;
+    }
+
+    .cards{
+      margin-top:1.25rem;
+      display:grid;
+      gap:.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .card{
+      border:1px solid #f1f3f5;
+      padding:1rem;
+      border-radius:10px;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+    }
+    .muted{color:var(--muted); font-size:.95rem}
+
+    section{margin-top:1.25rem}
+
+    form{
+      display:grid;
+      gap:.6rem;
+      max-width:560px;
+    }
+    input, textarea{
+      padding:.6rem;
+      border-radius:8px;
+      border:1px solid #e4e7ea;
+      font-size:1rem;
+      width:100%;
+    }
+    textarea{min-height:100px; resize:vertical}
+    .foot{
+      padding:1rem 1.25rem;
+      border-top:1px solid #f0f2f4;
+      font-size:.9rem;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    /* Responsive layout for larger screens */
+    @media(min-width:760px){
+      .hero{
+        grid-template-columns: 1fr 320px;
+      }
+      .hero h1{font-size:2rem}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" role="document">
+    <header>
+      <div class="brand" title="Logo and site name">
+        <div class="logo">S</div>
+        <div>
+          <div>SimpleSite</div>
+          <div style="font-size:.85rem;color:var(--muted);font-weight:500">One-file starter page</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Welcome to your simple HTML page</h1>
+          <p class="muted">A minimal, clean starter template you can edit. Save this file as <code>index.html</code> and open it in any browser.</p>
+
+          <p>
+            <a class="btn" href="#contact">Get in touch</a>
+            <a style="margin-left:.6rem;color:var(--muted);text-decoration:none" href="#features">See features →</a>
+          </p>
+
+          <div class="cards" aria-hidden="false">
+            <div class="card">
+              <strong>Easy to edit</strong>
+              <div class="muted">All in one file — HTML + CSS together.</div>
+            </div>
+            <div class="card">
+              <strong>Responsive</strong>
+              <div class="muted">Mobile-first layout that adapts to screens.</div>
+            </div>
+            <div class="card">
+              <strong>Accessible</strong>
+              <div class="muted">Semantic tags and simple focusable controls.</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="Quick info">
+          <strong>Quick info</strong>
+          <p class="muted">You can copy-paste this into a file, change text, colors, and add images. To publish use GitHub Pages or any static host.</p>
+        </aside>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <p class="muted">This page demonstrates a small, well-structured HTML document suitable for learning, demos, or a personal landing page.</p>
+      </section>
+
+      <section id="features">
+        <h2>Features</h2>
+        <ul class="muted">
+          <li>Clean, mobile-first CSS</li>
+          <li>Semantic markup (header, main, aside, footer)</li>
+          <li>Simple form for demonstration</li>
+        </ul>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <form onsubmit="event.preventDefault(); alert('Form submitted (demo) — wire up a backend or use Formspree)';)">
+          <label>
+            <span class="muted">Your name</span>
+            <input type="text" name="name" placeholder="Jane Doe" required>
+          </label>
+
+          <label>
+            <span class="muted">Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+
+          <label>
+            <span class="muted">Message</span>
+            <textarea name="message" placeholder="Write a short message..." required></textarea>
+          </label>
+
+          <div>
+            <button type="submit" class="btn">Send message</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="foot">
+      © <span id="year"></span> SimpleSite — Made with ♥
+    </div>
+  </div>
+
+  <script>
+    // small script: set year and enable keyboard focus outline
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
